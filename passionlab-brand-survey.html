@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PassionLab — Brand Survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #07101f;
+  --bg2:        #0b1829;
+  --surface:    #0f1f35;
+  --surface2:   #142540;
+  --border:     #1a2e48;
+  --border-hi:  #1e3554;
+  --blue:       #2e7de9;
+  --blue-mid:   #1a5fa8;
+  --blue-light: #5b9ef5;
+  --blue-pale:  #c6dcfa;
+  --blue-dim:   #0d3a6e;
+  --white:      #f0f6ff;
+  --white-dim:  #c8d8ef;
+  --muted:      #4a6580;
+  --muted-hi:   #7a9ab8;
+  --danger:     #e05a4a;
+  --font-disp:  'Bebas Neue', sans-serif;
+  --font-body:  'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* subtle grid texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(46,125,233,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46,125,233,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── HEADER ── */
+.site-header {
+  position: relative;
+  z-index: 10;
+  padding: 44px 64px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 28px;
+}
+
+.logo {
+  font-family: var(--font-disp);
+  font-size: 26px;
+  letter-spacing: 0.14em;
+  color: var(--white);
+}
+
+.logo-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--blue);
+  border-radius: 50%;
+  margin-left: 3px;
+  vertical-align: middle;
+  margin-bottom: 3px;
+}
+
+.logo-sub {
+  color: var(--muted-hi);
+  font-size: 10px;
+  font-family: var(--font-body);
+  display: block;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  font-weight: 300;
+}
+
+.header-tag {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+  padding-top: 6px;
+  text-align: right;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  z-index: 10;
+  padding: 72px 64px 60px;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.hero-bg-text {
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-disp);
+  font-size: 240px;
+  line-height: 1;
+  color: rgba(46,125,233,0.04);
+  letter-spacing: -0.02em;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.hero-label {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--blue-light);
+  font-weight: 500;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-label::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--blue);
+}
+
+.hero h1 {
+  font-family: var(--font-disp);
+  font-size: clamp(48px, 6.5vw, 84px);
+  line-height: 0.93;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  max-width: 740px;
+  margin-bottom: 32px;
+}
+
+.hero h1 em {
+  color: var(--blue-light);
+  font-style: normal;
+}
+
+.hero-body {
+  max-width: 540px;
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--muted-hi);
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+
+.hero-note {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ── PROGRESS ── */
+.progress-bar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(7,16,31,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 64px;
+}
+
+.progress-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 52px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 2px;
+  background: var(--border-hi);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue-mid), var(--blue-light));
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  width: 0%;
+}
+
+.progress-label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  white-space: nowrap;
+  min-width: 70px;
+  text-align: right;
+}
+
+.progress-section-name {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue-light);
+  font-weight: 500;
+  white-space: nowrap;
+  min-width: 220px;
+}
+
+/* ── FORM WRAP ── */
+.form-wrap {
+  position: relative;
+  z-index: 10;
+  padding: 0 64px 120px;
+  max-width: 940px;
+}
+
+/* ── SECTION ── */
+.section {
+  padding-top: 80px;
+  padding-bottom: 8px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 44px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-num {
+  font-family: var(--font-disp);
+  font-size: 72px;
+  color: var(--border-hi);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.section-tag {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blue-light);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-family: var(--font-disp);
+  font-size: 34px;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  line-height: 1.05;
+}
+
+.section-desc {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted-hi);
+  line-height: 1.65;
+  max-width: 520px;
+  font-style: italic;
+}
+
+/* ── QUESTION BLOCK ── */
+.question-block {
+  margin-bottom: 44px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.question-block.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.q-label {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.q-sublabel {
+  display: block;
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--muted-hi);
+  margin-bottom: 18px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ── PILL OPTIONS ── */
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pill-group.vertical {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pill input[type="radio"],
+.pill input[type="checkbox"] { display: none; }
+
+.pill label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border-hi);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted-hi);
+  transition: all 0.18s ease;
+  user-select: none;
+  line-height: 1.5;
+}
+
+.pill label:hover {
+  border-color: var(--blue-mid);
+  color: var(--white);
+  background: var(--surface2);
+}
+
+.pill input:checked + label {
+  border-color: var(--blue);
+  color: var(--white);
+  background: var(--surface2);
+}
+
+/* radio dot */
+.pill:not(.pill-check) label::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.pill:not(.pill-check) input:not(:checked) + label::before {
+  background: transparent;
+  border: 1px solid var(--border-hi);
+}
+
+.pill:not(.pill-check) input:checked + label::before {
+  background: var(--blue);
+  border: 1px solid var(--blue);
+}
+
+/* checkbox tick */
+.pill-check label::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  border-radius: 2px;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pill-check input:not(:checked) + label::before {
+  background: transparent;
+  border: 1px solid var(--border-hi);
+}
+
+.pill-check input:checked + label {
+  border-color: var(--blue);
+}
+
+.pill-check input:checked + label::before {
+  content: '✓';
+  font-size: 9px;
+  color: var(--white);
+  background: var(--blue);
+  border: 1px solid var(--blue);
+}
+
+/* ── SCALE ── */
+.scale-group { display: flex; }
+.scale-group input[type="radio"] { display: none; }
+
+.scale-group label {
+  flex: 1;
+  text-align: center;
+  padding: 15px 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-hi);
+  border-right: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: all 0.15s ease;
+}
+
+.scale-group label:last-of-type { border-right: 1px solid var(--border-hi); }
+.scale-group label:hover { background: var(--surface2); color: var(--white); border-color: var(--blue-mid); }
+.scale-group input:checked + label { background: var(--blue); color: var(--white); border-color: var(--blue); }
+
+.scale-anchors {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ── TEXT INPUTS ── */
+textarea, input[type="text"], input[type="email"] {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border-hi);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  padding: 14px 18px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s ease;
+  line-height: 1.65;
+}
+
+textarea:focus, input:focus { border-color: var(--blue-mid); }
+textarea::placeholder, input::placeholder { color: var(--muted); font-style: italic; }
+textarea { min-height: 96px; }
+
+/* ── SECTION F SPECIAL CARD LAYOUT ── */
+.trust-card {
+  background: var(--surface);
+  border: 1px solid var(--border-hi);
+  padding: 28px 28px 24px;
+  margin-bottom: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.trust-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--blue), var(--blue-mid));
+}
+
+.trust-card-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue-light);
+  font-weight: 600;
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+
+.trust-card-headline {
+  font-family: var(--font-disp);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+
+.trust-card-body {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted-hi);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  padding-left: 4px;
+  max-width: 580px;
+}
+
+/* ── SUBMIT ── */
+.submit-section {
+  padding: 72px 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.submit-header {
+  font-family: var(--font-disp);
+  font-size: 42px;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.submit-subtext {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted-hi);
+  margin-bottom: 36px;
+  line-height: 1.65;
+  max-width: 480px;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.field-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.submit-btn {
+  margin-top: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--blue);
+  color: var(--white);
+  border: none;
+  padding: 18px 44px;
+  font-family: var(--font-disp);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.submit-btn:hover { background: var(--blue-light); color: var(--bg); }
+.submit-btn svg { transition: transform 0.2s ease; }
+.submit-btn:hover svg { transform: translateX(5px); }
+
+/* ── SUCCESS ── */
+.success-screen {
+  display: none;
+  padding: 120px 64px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.success-screen.show { display: block; }
+
+.success-mark {
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 28px;
+  font-size: 20px;
+  color: var(--blue-light);
+}
+
+.success-title {
+  font-family: var(--font-disp);
+  font-size: 68px;
+  color: var(--white);
+  letter-spacing: 0.06em;
+  margin-bottom: 20px;
+  line-height: 1;
+}
+
+.success-body {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--muted-hi);
+  max-width: 420px;
+  margin: 0 auto;
+  line-height: 1.75;
+}
+
+/* ── VALIDATION ── */
+.req { color: var(--blue-light); margin-left: 4px; }
+
+.error-msg {
+  font-size: 11px;
+  color: var(--danger);
+  margin-top: 8px;
+  display: none;
+  font-style: italic;
+}
+
+.question-block.error .q-label { color: var(--danger); }
+.question-block.error .error-msg { display: block; }
+
+/* ── FOOTER ── */
+.site-footer {
+  position: relative;
+  z-index: 10;
+  padding: 36px 64px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  font-family: var(--font-disp);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--muted-hi);
+}
+
+.footer-note {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .site-header, .hero, .form-wrap, .site-footer, .success-screen { padding-left: 24px; padding-right: 24px; }
+  .progress-bar-wrap { padding: 0 24px; }
+  .hero-bg-text { display: none; }
+  .scale-group label { padding: 12px 4px; font-size: 12px; }
+  .contact-row { grid-template-columns: 1fr; }
+  .section-num { font-size: 48px; }
+  .progress-section-name { display: none; }
+  .trust-card { padding: 20px 18px 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">
+    PassionLab<span class="logo-dot"></span>
+    <span class="logo-sub">Garment Manufacturing &amp; Production System · India</span>
+  </div>
+  <div class="header-tag">Brand Survey · Confidential · 2026</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">SURVEY</div>
+  <div class="hero-label">For Fashion &amp; Streetwear Brand Founders</div>
+  <h1>Your next bulk run should look like what <em>you approved.</em></h1>
+  <p class="hero-body">
+    This is a 5–7 minute survey for brand founders who manufacture in India — or are about to. We're building PassionLab around the real problems you face. Before we tell you how we solve them, we want to understand them from you.
+  </p>
+  <p class="hero-note">Your responses are confidential and read only by the PassionLab founding team.</p>
+</section>
+
+<!-- PROGRESS -->
+<div class="progress-bar-wrap">
+  <div class="progress-inner">
+    <div class="progress-section-name" id="sectionName">About Your Brand</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">0 / 28</div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="form-wrap" id="formWrap">
+<form id="surveyForm" novalidate>
+
+  <!-- ══ SECTION A ══ -->
+  <div class="section" data-section="About Your Brand">
+    <div class="section-header">
+      <div class="section-num">A</div>
+      <div class="section-meta">
+        <div class="section-tag">Context</div>
+        <div class="section-title">About Your Brand</div>
+        <div class="section-desc">Quick context so we understand the stage you're at. No long answers needed here.</div>
+      </div>
+    </div>
+
+    <div class="question-block" data-q="1">
+      <label class="q-label">A1. What category best describes your brand?<span class="req">*</span></label>
+      <div class="pill-group vertical">
+        <div class="pill"><input type="radio" name="q_a1" id="a1_1" value="Streetwear / Urban fashion"><label for="a1_1">Streetwear / Urban fashion</label></div>
+        <div class="pill"><input type="radio" name="q_a1" id="a1_2" value="Premium casual / High fashion"><label for="a1_2">Premium casual / High fashion</label></div>
+        <div class="pill"><input type="radio" name="q_a1" id="a1_3" value="Basic D2C (tees, hoodies, joggers)"><label for="a1_3">Basic D2C — tees, hoodies, joggers</label></div>
+        <div class="pill"><input type="radio" name="q_a1" id="a1_4" value="Athleisure / Performance wear"><label for="a1_4">Athleisure / Performance wear</label></div>
+        <div class="pill"><input type="radio" name="q_a1" id="a1_5" value="Other"><label for="a1_5">Other</label></div>
+      </div>
+      <div class="error-msg">Please select one option.</div>
+    </div>
+
+    <div class="question-block" data-q="2">
+      <label class="q-label">A2. How long has your brand been active?<span class="req">*</span></label>
+      <div class="pill-group">
+        <div class="pill"><input type="radio" name="q_a2" id="a2_1" value="Pre-launch"><label for="a2_1">Pre-launch</label></div>
+        <div class="pill"><input type="radio" name="q_a2" id="a2_2" value="0–1 year"><label for="a2_2">0–1 year</label></div>
+        <div class="pill"><input type="radio" name="q_a2" id="a2_3" value="1–3 years"><label for="a2_3">1–3 years</label></div>
+        <div class="pill"><input type="radio" name="q_a2" id="a2_4" value="3+ years"><label for="a2_4">3+ years</label></div>
+      </div>
+      <div class="error-msg">Please select one option.</div>
+    </div>
+
+    <div class="question-block" data-q="3">
+      <label class="q-label">A3. What's your typical order size per style?<span class="req">*</span></label>
+      <div class="pill-group">
+        <div class="pill"><input type="radio" name="q_a3" id="a3_1" value="Under 50 pieces"><label for="a3_1">Under 50</label></div>
+        <div class="pill"><input type="radio" name="q_a3" id="a3_2" value="50–150 pieces"><label for="a3_2">50–150</label></div>
+        <div class="pill"><input type="radio" name="q_a3" id="a3_3" value="150–300 pieces"><label for="a3_3">150–300</label></div>
+        <div class="pill"><input type="radio" name="q_a3" id="a3_4" value="300–600 pieces"><label for="a3_4">300–600</label></div>
+        <div class="pill"><input type="radio" name="q_a3" id="a3_5" value="600+ pieces"><label for="a3_5">600+</label></div>
+      </div>
+      <div class="error-msg">Please select one option.</div>
+    </div>
+
+    <div class="question-block" data-q="4">
+      <label class="q-label">A4. Where are you currently manufacturing?</label>
+      <span class="q-sublabel">Select all that apply.</span>
+      <div class="pill-group vertical">
+        <div class="pill pill-check"><input type="checkbox" name="q_a4" id="a4_1" value="Bangalore"><label for="a4_1">Bangalore</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_a4" id="a4_2" value="Tiruppur"><label for="a4_2">Tiruppur</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_a4" id="a4_3" value="Delhi / Noida"><label for="a4_3">Delhi / Noida</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_a4" id="a4_4" value="Mumbai / Surat"><label for="a4_4">Mumbai / Surat</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_a4" id="a4_5" value="Multiple locations"><label for="a4_5">Multiple locations</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_a4" id="a4_6" value="Haven't started yet"><label for="a4_6">Haven't started manufacturing yet</label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION B ══ -->
+  <div class="section" data-section="When Bulk Doesn't Match the Sample">
+    <div class="section-header">
+      <div class="section-num">B</div>
+      <div class="section-meta">
+        <div class="section-tag">Core Problem</div>
+        <div class="section-title">When Bulk Doesn't Match the Sample</div>
+        <div class="section-desc">The most expensive silent problem in Indian manufacturing. Let's understand how it shows up for your brand.</div>
+      </div>
+    </div>
+
+    <div class="question-block" data-q="5">
+      <label class="q-label">B1. Has your bulk delivery ever looked or felt different from the sample you approved?<span class="req">*</span></label>
+      <div class="pill-group vertical">
+        <div class="pill"><input type="radio" name="q_b1" id="b1_1" value="Yes, on most orders"><label for="b1_1">Yes, on most orders</label></div>
+        <div class="pill"><input type="radio" name="q_b1" id="b1_2" value="Yes, on some orders"><label for="b1_2">Yes, on some orders</label></div>
+        <div class="pill"><input type="radio" name="q_b1" id="b1_3" value="Rarely, but it has happened"><label for="b1_3">Rarely, but it has happened</label></div>
+        <div class="pill"><input type="radio" name="q_b1" id="b1_4" value="No, never"><label for="b1_4">No, never</label></div>
+        <div class="pill"><input type="radio" name="q_b1" id="b1_5" value="Haven't done bulk yet"><label for="b1_5">Haven't done bulk yet</label></div>
+      </div>
+      <div class="error-msg">Please select one option.</div>
+    </div>
+
+    <div class="question-block" data-q="6">
+      <label class="q-label">B2. When bulk doesn't match, where does the problem usually show up?</label>
+      <span class="q-sublabel">Select all that apply.</span>
+      <div class="pill-group vertical">
+        <div class="pill pill-check"><input type="checkbox" name="q_b2" id="b2_1" value="Fit or measurements are off"><label for="b2_1">Fit or measurements are off</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_b2" id="b2_2" value="Fabric feels different — GSM, texture, drape"><label for="b2_2">Fabric feels different — GSM, texture, drape</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_b2" id="b2_3" value="Colour inconsistency or dye-lot variation"><label for="b2_3">Colour inconsistency or dye-lot variation</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_b2" id="b2_4" value="Finishing details are wrong — seams, hems, trims"><label for="b2_4">Finishing details are wrong — seams, hems, trims</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_b2" id="b2_5" value="Pieces in the same batch are inconsistent"><label for="b2_5">Pieces in the same batch are inconsistent</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_b2" id="b2_6" value="Stitching quality drops in bulk vs sample"><label for="b2_6">Stitching quality drops in bulk versus sample</label></div>
+      </div>
+    </div>
+
+    <div class="question-block" data-q="7">
+      <label class="q-label">B3. What has a bad bulk run actually cost you?</label>
+      <span class="q-sublabel">Select all that apply — we want to understand the real impact, not just the factory-floor problem.</span>
+      <div class="pill-group vertical">
+        <div class="pill pill-check"><input type="checkbox" name="q_b3" id="b3_1" value="Had to discount or write off stock"><label for="b3_1">Had to discount or write off stock</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_b3" id="b3_2" value="Customer returns and negative reviews"><label for="b3_2">Customer returns and negative reviews</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_b3" id="b3_3" value="Missed a launch window or campaign"><label for="b3_3">Missed a launch window or campaign</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_b3" id="b3_4" value="Spent weeks in rework back-and-forth"><label for="b3_4">Spent weeks in rework back-and-forth</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_b3" id="b3_5" value="Had to find a new manufacturer from scratch"><label for="b3_5">Had to find a new manufacturer from scratch</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_b3" id="b3_6" value="Brand reputation suffered with customers"><label for="b3_6">Brand reputation suffered with customers</label></div>
+      </div>
+    </div>
+
+    <div class="question-block" data-q="8">
+      <label class="q-label">B4. How many physical sampling rounds do you typically need before approving a style?<span class="req">*</span></label>
+      <div class="pill-group">
+        <div class="pill"><input type="radio" name="q_b4" id="b4_1" value="1 round"><label for="b4_1">1 round</label></div>
+        <div class="pill"><input type="radio" name="q_b4" id="b4_2" value="2 rounds"><label for="b4_2">2 rounds</label></div>
+        <div class="pill"><input type="radio" name="q_b4" id="b4_3" value="3 rounds"><label for="b4_3">3 rounds</label></div>
+        <div class="pill"><input type="radio" name="q_b4" id="b4_4" value="4+ rounds"><label for="b4_4">4+ rounds</label></div>
+        <div class="pill"><input type="radio" name="q_b4" id="b4_5" value="Never managed under 3"><label for="b4_5">Never managed under 3</label></div>
+      </div>
+      <div class="error-msg">Please select one option.</div>
+    </div>
+
+    <div class="question-block" data-q="9">
+      <label class="q-label">B5. If you could cut that sampling process in half — getting to an approved sample in one or two rounds instead of three or four — how many weeks would that give back per style?</label>
+      <div class="pill-group">
+        <div class="pill"><input type="radio" name="q_b5" id="b5_1" value="1–2 weeks"><label for="b5_1">1–2 weeks</label></div>
+        <div class="pill"><input type="radio" name="q_b5" id="b5_2" value="3–4 weeks"><label for="b5_2">3–4 weeks</label></div>
+        <div class="pill"><input type="radio" name="q_b5" id="b5_3" value="5–6 weeks"><label for="b5_3">5–6 weeks</label></div>
+        <div class="pill"><input type="radio" name="q_b5" id="b5_4" value="More than 6 weeks"><label for="b5_4">More than 6 weeks</label></div>
+        <div class="pill"><input type="radio" name="q_b5" id="b5_5" value="Never mapped it"><label for="b5_5">Never mapped it</label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION C ══ -->
+  <div class="section" data-section="After You Pay the Advance">
+    <div class="section-header">
+      <div class="section-num">C</div>
+      <div class="section-meta">
+        <div class="section-tag">Production Anxiety</div>
+        <div class="section-title">After You Pay the Advance</div>
+        <div class="section-desc">What does your production reality look like once the factory takes over? Be honest — we've heard it all.</div>
+      </div>
+    </div>
+
+    <div class="question-block" data-q="10">
+      <label class="q-label">C1. After paying the advance, how would you describe communication with your manufacturer?<span class="req">*</span></label>
+      <div class="pill-group vertical">
+        <div class="pill"><input type="radio" name="q_c1" id="c1_1" value="Proactive — they update me without me asking"><label for="c1_1">Proactive — they update me without me asking</label></div>
+        <div class="pill"><input type="radio" name="q_c1" id="c1_2" value="Reactive — I have to chase every update"><label for="c1_2">Reactive — I have to chase every update</label></div>
+        <div class="pill"><input type="radio" name="q_c1" id="c1_3" value="Intermittent — good sometimes, silent other times"><label for="c1_3">Intermittent — good sometimes, silent other times</label></div>
+        <div class="pill"><input type="radio" name="q_c1" id="c1_4" value="They disappear — I find out about problems at delivery"><label for="c1_4">They disappear — I find out about problems at delivery</label></div>
+      </div>
+      <div class="error-msg">Please select one option.</div>
+    </div>
+
+    <div class="question-block" data-q="11">
+      <label class="q-label">C2. What does your production visibility actually look like today?</label>
+      <span class="q-sublabel">Select all that apply.</span>
+      <div class="pill-group vertical">
+        <div class="pill pill-check"><input type="checkbox" name="q_c2" id="c2_1" value="WhatsApp photos occasionally"><label for="c2_1">WhatsApp photos — occasionally</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_c2" id="c2_2" value="Phone calls when I chase them"><label for="c2_2">Phone calls when I chase them</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_c2" id="c2_3" value="I physically visit the factory to know what's happening"><label for="c2_3">I physically visit to know what's actually happening</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_c2" id="c2_4" value="No real visibility — I trust and hope"><label for="c2_4">No real visibility — I trust and hope</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_c2" id="c2_5" value="A spreadsheet I maintain myself"><label for="c2_5">A spreadsheet I maintain myself</label></div>
+      </div>
+    </div>
+
+    <div class="question-block" data-q="12">
+      <label class="q-label">C3. Imagine you could see exactly where your order stands — live, on your phone — at any point during production. What would that change for your brand?</label>
+      <span class="q-sublabel">Think about planning, launch windows, peace of mind.</span>
+      <textarea name="q_c3" placeholder="e.g. I could plan my launch campaign without guessing. I'd stop making calls the week before delivery hoping nothing's gone wrong..."></textarea>
+    </div>
+
+    <div class="question-block" data-q="13">
+      <label class="q-label">C4. How much does production anxiety — not knowing what's happening to your order — affect your daily focus and business decisions?<span class="req">*</span></label>
+      <div class="scale-group">
+        <input type="radio" name="q_c4" id="c4_1" value="1"><label for="c4_1">1</label>
+        <input type="radio" name="q_c4" id="c4_2" value="2"><label for="c4_2">2</label>
+        <input type="radio" name="q_c4" id="c4_3" value="3"><label for="c4_3">3</label>
+        <input type="radio" name="q_c4" id="c4_4" value="4"><label for="c4_4">4</label>
+        <input type="radio" name="q_c4" id="c4_5" value="5"><label for="c4_5">5</label>
+      </div>
+      <div class="scale-anchors"><span>Minor inconvenience</span><span>Affects me every day</span></div>
+      <div class="error-msg">Please select a rating.</div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION D ══ -->
+  <div class="section" data-section="Quality Claims vs. Proof">
+    <div class="section-header">
+      <div class="section-num">D</div>
+      <div class="section-meta">
+        <div class="section-tag">Quality Claims vs. Reality</div>
+        <div class="section-title">Every Factory Claims Quality. None Can Prove It.</div>
+        <div class="section-desc">Understanding how you experience quality — and what it would actually mean to have the data behind the claim.</div>
+      </div>
+    </div>
+
+    <div class="question-block" data-q="14">
+      <label class="q-label">D1. When a manufacturer says "we deliver high quality," what do you actually believe?<span class="req">*</span></label>
+      <div class="pill-group vertical">
+        <div class="pill"><input type="radio" name="q_d1" id="d1_1" value="I believe it — I've found manufacturers I trust"><label for="d1_1">I believe it — I've found manufacturers I trust</label></div>
+        <div class="pill"><input type="radio" name="q_d1" id="d1_2" value="Sceptical but I hope for the best"><label for="d1_2">Sceptical but I hope for the best</label></div>
+        <div class="pill"><input type="radio" name="q_d1" id="d1_3" value="I don't believe it until I see the delivery"><label for="d1_3">I don't believe it until I see the delivery</label></div>
+        <div class="pill"><input type="radio" name="q_d1" id="d1_4" value="I've been burned too many times to trust it"><label for="d1_4">I've been burned too many times to trust it</label></div>
+      </div>
+      <div class="error-msg">Please select one option.</div>
+    </div>
+
+    <div class="question-block" data-q="15">
+      <label class="q-label">D2. Has any manufacturer ever shown you actual quality data — defect rates, inspection scores, pass/fail logs — before or after delivery?</label>
+      <div class="pill-group">
+        <div class="pill"><input type="radio" name="q_d2" id="d2_1" value="Yes, regularly"><label for="d2_1">Yes, regularly</label></div>
+        <div class="pill"><input type="radio" name="q_d2" id="d2_2" value="Once or twice"><label for="d2_2">Once or twice</label></div>
+        <div class="pill"><input type="radio" name="q_d2" id="d2_3" value="Never"><label for="d2_3">Never</label></div>
+        <div class="pill"><input type="radio" name="q_d2" id="d2_4" value="Didn't know this was possible"><label for="d2_4">Didn't know this was possible</label></div>
+      </div>
+    </div>
+
+    <div class="question-block" data-q="16">
+      <label class="q-label">D3. What would it mean to receive a full quality report with every delivery — instead of just hoping the box is right?</label>
+      <span class="q-sublabel">Rate 1 (nice to have) to 5 (I would choose a manufacturer over another for this alone).</span>
+      <div class="scale-group">
+        <input type="radio" name="q_d3" id="d3_1" value="1"><label for="d3_1">1</label>
+        <input type="radio" name="q_d3" id="d3_2" value="2"><label for="d3_2">2</label>
+        <input type="radio" name="q_d3" id="d3_3" value="3"><label for="d3_3">3</label>
+        <input type="radio" name="q_d3" id="d3_4" value="4"><label for="d3_4">4</label>
+        <input type="radio" name="q_d3" id="d3_5" value="5"><label for="d3_5">5</label>
+      </div>
+      <div class="scale-anchors"><span>Nice to have</span><span>Would switch for this</span></div>
+    </div>
+
+    <div class="question-block" data-q="17">
+      <label class="q-label">D4. Think about a garment you've sold that got returned or complained about. What was the issue?</label>
+      <span class="q-sublabel">Optional — but specifics are the most useful thing you can give us.</span>
+      <textarea name="q_d4" placeholder="e.g. Shoulder seam was uneven across sizes. Colour faded after 2 washes. Fit was a full size off from what we approved..."></textarea>
+    </div>
+  </div>
+
+  <!-- ══ SECTION E ══ -->
+  <div class="section" data-section="What Makes You Switch">
+    <div class="section-header">
+      <div class="section-num">E</div>
+      <div class="section-meta">
+        <div class="section-tag">Decision Making</div>
+        <div class="section-title">What Makes You Switch Manufacturers</div>
+        <div class="section-desc">What actually moves the needle when you're evaluating someone new.</div>
+      </div>
+    </div>
+
+    <div class="question-block" data-q="18">
+      <label class="q-label">E1. What has made you leave a manufacturer — or seriously consider it?</label>
+      <span class="q-sublabel">Select all that apply.</span>
+      <div class="pill-group vertical">
+        <div class="pill pill-check"><input type="checkbox" name="q_e1" id="e1_1" value="Bulk didn't match sample"><label for="e1_1">Bulk didn't match sample</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_e1" id="e1_2" value="Missed delivery deadline"><label for="e1_2">Missed delivery deadline</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_e1" id="e1_3" value="Communication disappeared after advance payment"><label for="e1_3">Communication disappeared after advance payment</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_e1" id="e1_4" value="Quality inconsistent batch to batch"><label for="e1_4">Quality inconsistent batch to batch</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_e1" id="e1_5" value="Couldn't scale when a style took off"><label for="e1_5">Couldn't scale when a style took off</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_e1" id="e1_6" value="Refused low MOQ reorders on winning styles"><label for="e1_6">Refused low MOQ reorders on winning styles</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_e1" id="e1_7" value="Couldn't execute technical or premium garments"><label for="e1_7">Couldn't execute technical or premium garments</label></div>
+      </div>
+    </div>
+
+    <div class="question-block" data-q="19">
+      <label class="q-label">E2. When evaluating a new manufacturing partner, what are your top 3 priorities?<span class="req">*</span></label>
+      <span class="q-sublabel">Select exactly 3.</span>
+      <div class="pill-group vertical">
+        <div class="pill pill-check"><input type="checkbox" name="q_e2" id="e2_1" value="Consistent quality, batch to batch"><label for="e2_1">Consistent quality, batch to batch</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_e2" id="e2_2" value="Bulk matches the approved sample, every time"><label for="e2_2">Bulk matches the approved sample, every time</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_e2" id="e2_3" value="Fast, reliable sampling process"><label for="e2_3">Fast, reliable sampling process</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_e2" id="e2_4" value="Real production visibility — not WhatsApp updates"><label for="e2_4">Real production visibility — not WhatsApp updates</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_e2" id="e2_5" value="Low MOQ flexibility without price penalty"><label for="e2_5">Low MOQ flexibility without price penalty</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_e2" id="e2_6" value="Premium garment capability"><label for="e2_6">Premium garment capability — structured pieces, complex construction</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_e2" id="e2_7" value="Transparent pricing, no hidden charges"><label for="e2_7">Transparent pricing, no hidden charges</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_e2" id="e2_8" value="A partner who grows with me"><label for="e2_8">A partner who grows with me — not just a job-work vendor</label></div>
+      </div>
+      <div class="error-msg">Please select up to 3.</div>
+    </div>
+
+    <div class="question-block" data-q="20">
+      <label class="q-label">E3. Have you ever paid a premium to a manufacturer because they offered something others didn't?</label>
+      <div class="pill-group vertical">
+        <div class="pill"><input type="radio" name="q_e3" id="e3_1" value="Yes — worth every rupee"><label for="e3_1">Yes — worth every rupee</label></div>
+        <div class="pill"><input type="radio" name="q_e3" id="e3_2" value="Yes — didn't pan out as expected"><label for="e3_2">Yes — didn't pan out as expected</label></div>
+        <div class="pill"><input type="radio" name="q_e3" id="e3_3" value="No — price always wins for me"><label for="e3_3">No — price always wins for me</label></div>
+        <div class="pill"><input type="radio" name="q_e3" id="e3_4" value="Haven't found one worth it"><label for="e3_4">Haven't found a manufacturer worth paying premium for</label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION F ══ — THE REBUILT SECTION ══ -->
+  <div class="section" data-section="Would You Work With Us">
+    <div class="section-header">
+      <div class="section-num">F</div>
+      <div class="section-meta">
+        <div class="section-tag">The PassionLab Difference</div>
+        <div class="section-title">Would You Work With a Manufacturer Built Like This?</div>
+        <div class="section-desc">We're going to describe four things about how we work — not how we're built. Tell us honestly what each one means to your brand.</div>
+      </div>
+    </div>
+
+    <!-- CARD 1: Fewer sampling rounds -->
+    <div class="trust-card">
+      <div class="trust-card-label">01 · Sampling</div>
+      <div class="trust-card-headline">Fewer Rounds. Faster to Market.</div>
+      <div class="trust-card-body">
+        Most brands go through three to four rounds of physical samples before they get to something they can approve. Every round takes two to three weeks. Every round costs money on both sides. Every round is a delay before your style can go live.
+        <br><br>
+        We cut that down. Before any physical sample is made, we lock in the fit, the silhouette, and the construction details digitally — so the first physical sample you receive is already close to what you imagined. For most styles, brands reach approval in one to two rounds instead of three to four.
+        <br><br>
+        That's not a feature. That's weeks back in your calendar and a faster path to your customers.
+      </div>
+    </div>
+
+    <div class="question-block" data-q="21">
+      <label class="q-label">F1. How much would cutting your sampling rounds in half — and getting to launch faster — matter for your brand?<span class="req">*</span></label>
+      <div class="scale-group">
+        <input type="radio" name="q_f1" id="f1_1" value="1"><label for="f1_1">1</label>
+        <input type="radio" name="q_f1" id="f1_2" value="2"><label for="f1_2">2</label>
+        <input type="radio" name="q_f1" id="f1_3" value="3"><label for="f1_3">3</label>
+        <input type="radio" name="q_f1" id="f1_4" value="4"><label for="f1_4">4</label>
+        <input type="radio" name="q_f1" id="f1_5" value="5"><label for="f1_5">5</label>
+      </div>
+      <div class="scale-anchors"><span>Not a priority right now</span><span>This alone would make me switch</span></div>
+      <div class="error-msg">Please select a rating.</div>
+    </div>
+
+    <!-- CARD 2: Real-time visibility -->
+    <div class="trust-card" style="margin-top: 36px;">
+      <div class="trust-card-label">02 · Visibility</div>
+      <div class="trust-card-headline">You See Your Order. Live. Not When We Feel Like Updating You.</div>
+      <div class="trust-card-body">
+        With PassionLab, your order isn't a black box once the advance is paid. You can see where it stands — at any point during production — without calling anyone, without WhatsApp, without visiting the factory.
+        <br><br>
+        And when something goes wrong — which it does in manufacturing — we don't hide it and hope you don't notice. We surface it early, fix it at the source, and make sure it doesn't repeat. The problems that used to land at your warehouse door get resolved on the floor before your goods ever ship.
+        <br><br>
+        What you receive is high-quality garments. What you feel throughout is complete confidence in your timeline.
+      </div>
+    </div>
+
+    <div class="question-block" data-q="22">
+      <label class="q-label">F2. If you had full visibility into your order — live status, no chasing, early warning if anything needs attention — how would that change your experience as a brand?<span class="req">*</span></label>
+      <div class="pill-group vertical">
+        <div class="pill"><input type="radio" name="q_f2" id="f2_1" value="I could finally plan launches with real confidence"><label for="f2_1">I could finally plan launches and campaigns with real confidence</label></div>
+        <div class="pill"><input type="radio" name="q_f2" id="f2_2" value="I'd stop losing hours every week chasing updates"><label for="f2_2">I'd stop losing hours every week chasing updates</label></div>
+        <div class="pill"><input type="radio" name="q_f2" id="f2_3" value="Possibly — want to see it working first"><label for="f2_3">Possibly — I'd want to see it actually working before I believe it</label></div>
+        <div class="pill"><input type="radio" name="q_f2" id="f2_4" value="Not a priority — I manage fine as-is"><label for="f2_4">Not a priority — I manage fine as-is</label></div>
+      </div>
+      <div class="error-msg">Please select one option.</div>
+    </div>
+
+    <!-- CARD 3: Fabric sourcing -->
+    <div class="trust-card" style="margin-top: 36px;">
+      <div class="trust-card-label">03 · Fabric</div>
+      <div class="trust-card-headline">Fabric Chosen for Your Vision. Not Whatever's Closest.</div>
+      <div class="trust-card-body">
+        Most manufacturers work with what they have. The fabric you get is whatever their supplier had in stock that week — and you adapt your design to fit what's available.
+        <br><br>
+        We work differently. We maintain direct relationships with fabric suppliers and a curated library of fabrics — heavyweight French terry, premium jersey, structured twills, performance knits — selected for how they drape, behave under the stitch, and translate your aesthetic into a physical garment. When you bring us a design direction, we suggest fabrics that serve it. Not the other way around.
+        <br><br>
+        For brands that care about how a garment feels as much as how it looks, this is the difference between a garment that communicates your brand and one that compromises it.
+      </div>
+    </div>
+
+    <div class="question-block" data-q="23">
+      <label class="q-label">F3. How often does fabric availability force you to compromise on your design vision?</label>
+      <div class="pill-group vertical">
+        <div class="pill"><input type="radio" name="q_f3" id="f3_1" value="Regularly — I've had to change designs because of fabric limitations"><label for="f3_1">Regularly — I've had to change designs because of fabric limitations</label></div>
+        <div class="pill"><input type="radio" name="q_f3" id="f3_2" value="Sometimes — it's an occasional frustration"><label for="f3_2">Sometimes — it's an occasional frustration</label></div>
+        <div class="pill"><input type="radio" name="q_f3" id="f3_3" value="Rarely — my manufacturer usually finds what I need"><label for="f3_3">Rarely — my manufacturer usually finds what I need</label></div>
+        <div class="pill"><input type="radio" name="q_f3" id="f3_4" value="I source my own fabric and bring it to the factory"><label for="f3_4">I source my own fabric and bring it to the factory</label></div>
+      </div>
+    </div>
+
+    <div class="question-block" data-q="24">
+      <label class="q-label">F4. Would having a manufacturer who actively suggests fabrics based on your design direction — rather than just working with whatever's available — change your process?</label>
+      <div class="pill-group vertical">
+        <div class="pill"><input type="radio" name="q_f4" id="f4_1" value="Yes — this is a pain point I've never had solved"><label for="f4_1">Yes — this is a pain point I've never had solved</label></div>
+        <div class="pill"><input type="radio" name="q_f4" id="f4_2" value="Yes — would save me a lot of sourcing time"><label for="f4_2">Yes — would save me a lot of sourcing time and back-and-forth</label></div>
+        <div class="pill"><input type="radio" name="q_f4" id="f4_3" value="Maybe — depends on how curated their selection is"><label for="f4_3">Maybe — depends on how curated and current their selection is</label></div>
+        <div class="pill"><input type="radio" name="q_f4" id="f4_4" value="I prefer to control my own fabric sourcing"><label for="f4_4">Not for me — I prefer to control my own sourcing</label></div>
+      </div>
+    </div>
+
+    <!-- CARD 4: Fit & construction -->
+    <div class="trust-card" style="margin-top: 36px;">
+      <div class="trust-card-label">04 · Fit</div>
+      <div class="trust-card-headline">The Fit You Approved Is the Fit Your Customers Receive.</div>
+      <div class="trust-card-body">
+        Fit rejections are the single biggest source of friction between brands and manufacturers in India. The approved sample fits well. The bulk arrives and the shoulders sit differently, the chest is off, the length varies between sizes. The brand finds out at the warehouse. By then it's too late to fix without losing time, money, or both.
+        <br><br>
+        PassionLab treats fit as an engineering problem, not a supervision problem. Before a single piece of bulk is cut, the construction is already locked — measurements, grading between sizes, seam placement — all carried forward from the approved sample with precision. The fit your customers experience is the fit you signed off on.
+      </div>
+    </div>
+
+    <div class="question-block" data-q="25">
+      <label class="q-label">F5. How likely are you to work with PassionLab when we open in Q4 2026 — if we deliver on the four things above?<span class="req">*</span></label>
+      <span class="q-sublabel">Fewer sampling rounds. Live production visibility. Fabric sourced for your vision. Fit that carries from sample to bulk.</span>
+      <div class="scale-group">
+        <input type="radio" name="q_f5" id="f5_1" value="1"><label for="f5_1">1</label>
+        <input type="radio" name="q_f5" id="f5_2" value="2"><label for="f5_2">2</label>
+        <input type="radio" name="q_f5" id="f5_3" value="3"><label for="f5_3">3</label>
+        <input type="radio" name="q_f5" id="f5_4" value="4"><label for="f5_4">4</label>
+        <input type="radio" name="q_f5" id="f5_5" value="5"><label for="f5_5">5</label>
+      </div>
+      <div class="scale-anchors"><span>Unlikely</span><span>Already sold — reach out now</span></div>
+      <div class="error-msg">Please select a rating.</div>
+    </div>
+
+    <div class="question-block" data-q="26">
+      <label class="q-label">F6. Of the four things PassionLab described above, which one matters most to you right now?</label>
+      <div class="pill-group vertical">
+        <div class="pill"><input type="radio" name="q_f6" id="f6_1" value="Fewer sampling rounds — faster to market"><label for="f6_1">Fewer sampling rounds — faster to market</label></div>
+        <div class="pill"><input type="radio" name="q_f6" id="f6_2" value="Live production visibility — no more chasing"><label for="f6_2">Live production visibility — no more chasing</label></div>
+        <div class="pill"><input type="radio" name="q_f6" id="f6_3" value="Fabric sourced for my design vision"><label for="f6_3">Fabric sourced for my design vision</label></div>
+        <div class="pill"><input type="radio" name="q_f6" id="f6_4" value="Fit that carries from sample to bulk, every time"><label for="f6_4">Fit that carries from sample to bulk, every time</label></div>
+      </div>
+    </div>
+
+    <div class="question-block" data-q="27">
+      <label class="q-label">F7. What would PassionLab need to show you — concretely — to earn your trust as a first order?</label>
+      <span class="q-sublabel">Think proof, not promises.</span>
+      <textarea name="q_f7" placeholder="e.g. A factory visit. A live demo of the visibility system. A reference from a brand I know. A sample run before I commit to bulk..."></textarea>
+    </div>
+  </div>
+
+  <!-- ══ SECTION G ══ -->
+  <div class="section" data-section="Honest Concerns">
+    <div class="section-header">
+      <div class="section-num">G</div>
+      <div class="section-meta">
+        <div class="section-tag">Honest Pushback</div>
+        <div class="section-title">What Would Stop You</div>
+        <div class="section-desc">We'd rather hear objections now than be blindsided later. Be as direct as you like — this section is just as valuable as the rest.</div>
+      </div>
+    </div>
+
+    <div class="question-block" data-q="28">
+      <label class="q-label">G1. What concerns would you have working with a new manufacturer — even one that looks credible on paper?</label>
+      <span class="q-sublabel">Select all that apply.</span>
+      <div class="pill-group vertical">
+        <div class="pill pill-check"><input type="checkbox" name="q_g1" id="g1_1" value="No track record yet"><label for="g1_1">No track record with real brands yet</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_g1" id="g1_2" value="First orders are always risky"><label for="g1_2">The first few orders with any factory are always the risky ones</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_g1" id="g1_3" value="Sounds good — show me it working"><label for="g1_3">This all sounds good — but I've heard it before. Show me it working.</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_g1" id="g1_4" value="Can't risk my launch timeline"><label for="g1_4">I can't risk my launch timeline on an untested vendor</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_g1" id="g1_5" value="Premium positioning means higher per-piece cost"><label for="g1_5">Premium positioning usually means I pay more per piece</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_g1" id="g1_6" value="Need to visit the factory first"><label for="g1_6">I'd need a factory visit before trusting them with my brand</label></div>
+        <div class="pill pill-check"><input type="checkbox" name="q_g1" id="g1_7" value="Not sure they can handle my volumes"><label for="g1_7">Not sure they can handle my volume requirements</label></div>
+      </div>
+    </div>
+
+    <div class="question-block" data-q="29">
+      <label class="q-label">G2. Anything else — feedback, context about your brand, or questions for PassionLab?</label>
+      <textarea name="q_g2" placeholder="Open floor. Say whatever is on your mind — every response is read personally by the founder."></textarea>
+    </div>
+  </div>
+
+  <!-- ══ SUBMIT ══ -->
+  <div class="submit-section">
+    <div class="submit-header">Last Step</div>
+    <p class="submit-subtext">Leave your details if you'd like us to follow up — or submit anonymously. Either way, your responses are read personally by Mohammed Rahil, founder of PassionLab.</p>
+
+    <div class="contact-row">
+      <div class="contact-field">
+        <label class="field-label" for="name">Your Name</label>
+        <input type="text" id="name" name="contact_name" placeholder="Your name">
+      </div>
+      <div class="contact-field">
+        <label class="field-label" for="brand">Brand Name</label>
+        <input type="text" id="brand" name="contact_brand" placeholder="Your brand">
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-field">
+        <label class="field-label" for="email">Email</label>
+        <input type="email" id="email" name="contact_email" placeholder="you@yourbrand.com">
+      </div>
+      <div class="contact-field">
+        <label class="field-label" for="insta">Instagram Handle</label>
+        <input type="text" id="insta" name="contact_insta" placeholder="@yourbrand">
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn">
+      Submit Survey
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+</form>
+</div>
+
+<!-- SUCCESS SCREEN -->
+<div class="success-screen" id="successScreen">
+  <div class="success-mark">✦</div>
+  <div class="success-title">Thank You.</div>
+  <p class="success-body">Your responses are in. We read every single one. If you left your contact details, you'll hear from us before we open in Q4 2026.</p>
+  <p style="margin-top: 28px; font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.8;">— Mohammed Rahil, Founder<br>PassionLab · India</p>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-logo">PassionLab</div>
+  <div class="footer-note">Confidential · Internal Use Only · India · 2026</div>
+</footer>
+
+<script>
+// Intersection observer for question reveal
+const blocks = document.querySelectorAll('.question-block');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+blocks.forEach(b => observer.observe(b));
+
+// Progress
+const totalQ = 29;
+const fill = document.getElementById('progressFill');
+const lbl  = document.getElementById('progressLabel');
+const secN = document.getElementById('sectionName');
+
+function countAnswered() {
+  let n = 0;
+  for (let i = 1; i <= totalQ; i++) {
+    const b = document.querySelector('[data-q="' + i + '"]');
+    if (!b) continue;
+    const r = b.querySelectorAll('input[type="radio"]:checked');
+    const c = b.querySelectorAll('input[type="checkbox"]:checked');
+    const t = b.querySelectorAll('textarea, input[type="text"]');
+    let txt = false;
+    t.forEach(x => { if (x.value.trim()) txt = true; });
+    if (r.length || c.length || txt) n++;
+  }
+  return n;
+}
+
+function updateProgress() {
+  const n = countAnswered();
+  fill.style.width = ((n / totalQ) * 100) + '%';
+  lbl.textContent = n + ' / ' + totalQ;
+}
+
+function updateSection() {
+  let cur = '';
+  document.querySelectorAll('.section[data-section]').forEach(s => {
+    if (s.getBoundingClientRect().top <= 110) cur = s.dataset.section;
+  });
+  if (cur) secN.textContent = cur;
+}
+
+document.getElementById('surveyForm').addEventListener('change', updateProgress);
+document.getElementById('surveyForm').addEventListener('input', updateProgress);
+window.addEventListener('scroll', updateSection, { passive: true });
+
+// Limit E2 to 3
+document.querySelectorAll('input[name="q_e2"]').forEach(cb => {
+  cb.addEventListener('change', () => {
+    const checked = document.querySelectorAll('input[name="q_e2"]:checked');
+    if (checked.length > 3) cb.checked = false;
+  });
+});
+
+// Submit
+document.getElementById('surveyForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  let valid = true;
+  document.querySelectorAll('[data-q]').forEach(block => {
+    block.classList.remove('error');
+    const lbl = block.querySelector('.q-label');
+    if (!lbl || !lbl.querySelector('.req')) return;
+    const r = block.querySelectorAll('input[type="radio"]:checked');
+    const c = block.querySelectorAll('input[type="checkbox"]:checked');
+    if (!r.length && !c.length) { block.classList.add('error'); valid = false; }
+  });
+  if (!valid) {
+    const first = document.querySelector('.question-block.error');
+    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  document.getElementById('formWrap').style.display = 'none';
+  document.getElementById('successScreen').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+updateProgress();
+updateSection();
+</script>
+</body>
+</html>
