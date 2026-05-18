@@ -10,22 +10,22 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg:         #07101f;
-  --bg2:        #0b1829;
-  --surface:    #0f1f35;
-  --surface2:   #142540;
-  --border:     #1a2e48;
-  --border-hi:  #1e3554;
-  --blue:       #2e7de9;
-  --blue-mid:   #1a5fa8;
-  --blue-light: #5b9ef5;
-  --blue-pale:  #c6dcfa;
-  --blue-dim:   #0d3a6e;
-  --white:      #f0f6ff;
-  --white-dim:  #c8d8ef;
-  --muted:      #4a6580;
-  --muted-hi:   #7a9ab8;
-  --danger:     #e05a4a;
+  --bg:         #ffffff;
+  --bg2:        #f5f8ff;
+  --surface:    #f0f5ff;
+  --surface2:   #e8f0fe;
+  --border:     #dce8fa;
+  --border-hi:  #c5d8f5;
+  --blue:       #1a5fa8;
+  --blue-mid:   #2e7de9;
+  --blue-light: #1a5fa8;
+  --blue-pale:  #e8f0fe;
+  --blue-dim:   #5b9ef5;
+  --text:       #0d1f3c;
+  --text-dim:   #2a4a70;
+  --muted:      #7a95b8;
+  --muted-hi:   #4a6890;
+  --danger:     #d03a2a;
   --font-disp:  'Bebas Neue', sans-serif;
   --font-body:  'DM Sans', sans-serif;
 }
@@ -34,7 +34,7 @@ html { scroll-behavior: smooth; }
 
 body {
   background: var(--bg);
-  color: var(--white);
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.6;
@@ -47,8 +47,8 @@ body::before {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(46,125,233,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(46,125,233,0.03) 1px, transparent 1px);
+    linear-gradient(rgba(26,95,168,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,95,168,0.04) 1px, transparent 1px);
   background-size: 48px 48px;
   pointer-events: none;
   z-index: 0;
@@ -64,13 +64,14 @@ body::before {
   justify-content: space-between;
   border-bottom: 1px solid var(--border);
   padding-bottom: 28px;
+  max-width: 100%;
 }
 
 .logo {
   font-family: var(--font-disp);
   font-size: 26px;
   letter-spacing: 0.14em;
-  color: var(--white);
+  color: var(--text);
 }
 
 .logo-dot {
@@ -122,7 +123,7 @@ body::before {
   font-family: var(--font-disp);
   font-size: 240px;
   line-height: 1;
-  color: rgba(46,125,233,0.04);
+  color: rgba(26,95,168,0.05);
   letter-spacing: -0.02em;
   pointer-events: none;
   user-select: none;
@@ -133,7 +134,7 @@ body::before {
   font-size: 10px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--blue-light);
+  color: var(--blue);
   font-weight: 500;
   margin-bottom: 20px;
   display: flex;
@@ -154,18 +155,18 @@ body::before {
   font-size: clamp(48px, 6.5vw, 84px);
   line-height: 0.93;
   letter-spacing: 0.02em;
-  color: var(--white);
+  color: var(--text);
   max-width: 740px;
   margin-bottom: 32px;
 }
 
 .hero h1 em {
-  color: var(--blue-light);
+  color: var(--blue);
   font-style: normal;
 }
 
 .hero-body {
-  max-width: 540px;
+  max-width: 640px;
   font-size: 15px;
   font-weight: 300;
   color: var(--muted-hi);
@@ -184,7 +185,7 @@ body::before {
   position: sticky;
   top: 0;
   z-index: 200;
-  background: rgba(7,16,31,0.96);
+  background: rgba(255,255,255,0.96);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   padding: 0 64px;
@@ -226,7 +227,7 @@ body::before {
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--blue-light);
+  color: var(--blue);
   font-weight: 500;
   white-space: nowrap;
   min-width: 220px;
@@ -237,7 +238,7 @@ body::before {
   position: relative;
   z-index: 10;
   padding: 0 64px 120px;
-  max-width: 940px;
+  max-width: 100%;
 }
 
 /* ── SECTION ── */
@@ -268,7 +269,7 @@ body::before {
   font-size: 10px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--blue-light);
+  color: var(--blue);
   font-weight: 500;
   margin-bottom: 6px;
 }
@@ -277,7 +278,7 @@ body::before {
   font-family: var(--font-disp);
   font-size: 34px;
   letter-spacing: 0.04em;
-  color: var(--white);
+  color: var(--text);
   line-height: 1.05;
 }
 
@@ -287,7 +288,7 @@ body::before {
   font-weight: 300;
   color: var(--muted-hi);
   line-height: 1.65;
-  max-width: 520px;
+  max-width: 680px;
   font-style: italic;
 }
 
@@ -308,7 +309,7 @@ body::before {
   display: block;
   font-size: 15px;
   font-weight: 500;
-  color: var(--white);
+  color: var(--text);
   margin-bottom: 6px;
   line-height: 1.5;
 }
@@ -343,7 +344,7 @@ body::before {
   align-items: flex-start;
   gap: 12px;
   padding: 13px 18px;
-  background: var(--surface);
+  background: var(--bg);
   border: 1px solid var(--border-hi);
   cursor: pointer;
   font-size: 13px;
@@ -355,15 +356,15 @@ body::before {
 }
 
 .pill label:hover {
-  border-color: var(--blue-mid);
-  color: var(--white);
-  background: var(--surface2);
+  border-color: var(--blue);
+  color: var(--text);
+  background: var(--surface);
 }
 
 .pill input:checked + label {
   border-color: var(--blue);
-  color: var(--white);
-  background: var(--surface2);
+  color: var(--text);
+  background: var(--surface);
 }
 
 /* radio dot */
@@ -426,7 +427,7 @@ body::before {
   flex: 1;
   text-align: center;
   padding: 15px 8px;
-  background: var(--surface);
+  background: var(--bg);
   border: 1px solid var(--border-hi);
   border-right: none;
   cursor: pointer;
@@ -437,8 +438,8 @@ body::before {
 }
 
 .scale-group label:last-of-type { border-right: 1px solid var(--border-hi); }
-.scale-group label:hover { background: var(--surface2); color: var(--white); border-color: var(--blue-mid); }
-.scale-group input:checked + label { background: var(--blue); color: var(--white); border-color: var(--blue); }
+.scale-group label:hover { background: var(--surface); color: var(--text); border-color: var(--blue); }
+.scale-group input:checked + label { background: var(--blue); color: #ffffff; border-color: var(--blue); }
 
 .scale-anchors {
   display: flex;
@@ -453,9 +454,9 @@ body::before {
 /* ── TEXT INPUTS ── */
 textarea, input[type="text"], input[type="email"] {
   width: 100%;
-  background: var(--surface);
+  background: var(--bg);
   border: 1px solid var(--border-hi);
-  color: var(--white);
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 300;
@@ -466,7 +467,7 @@ textarea, input[type="text"], input[type="email"] {
   line-height: 1.65;
 }
 
-textarea:focus, input:focus { border-color: var(--blue-mid); }
+textarea:focus, input:focus { border-color: var(--blue); }
 textarea::placeholder, input::placeholder { color: var(--muted); font-style: italic; }
 textarea { min-height: 96px; }
 
@@ -487,14 +488,14 @@ textarea { min-height: 96px; }
   left: 0;
   width: 3px;
   height: 100%;
-  background: linear-gradient(180deg, var(--blue), var(--blue-mid));
+  background: linear-gradient(180deg, var(--blue), var(--blue-dim));
 }
 
 .trust-card-label {
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--blue-light);
+  color: var(--blue);
   font-weight: 600;
   margin-bottom: 10px;
   padding-left: 4px;
@@ -504,7 +505,7 @@ textarea { min-height: 96px; }
   font-family: var(--font-disp);
   font-size: 22px;
   letter-spacing: 0.04em;
-  color: var(--white);
+  color: var(--text);
   line-height: 1.1;
   margin-bottom: 10px;
   padding-left: 4px;
@@ -517,7 +518,7 @@ textarea { min-height: 96px; }
   line-height: 1.7;
   margin-bottom: 20px;
   padding-left: 4px;
-  max-width: 580px;
+  max-width: 720px;
 }
 
 /* ── SUBMIT ── */
@@ -530,7 +531,7 @@ textarea { min-height: 96px; }
   font-family: var(--font-disp);
   font-size: 42px;
   letter-spacing: 0.04em;
-  color: var(--white);
+  color: var(--text);
   margin-bottom: 12px;
 }
 
@@ -566,7 +567,7 @@ textarea { min-height: 96px; }
   align-items: center;
   gap: 14px;
   background: var(--blue);
-  color: var(--white);
+  color: #ffffff;
   border: none;
   padding: 18px 44px;
   font-family: var(--font-disp);
@@ -576,7 +577,7 @@ textarea { min-height: 96px; }
   transition: background 0.2s ease;
 }
 
-.submit-btn:hover { background: var(--blue-light); color: var(--bg); }
+.submit-btn:hover { background: var(--blue-mid); color: #ffffff; }
 .submit-btn svg { transition: transform 0.2s ease; }
 .submit-btn:hover svg { transform: translateX(5px); }
 
@@ -601,13 +602,13 @@ textarea { min-height: 96px; }
   justify-content: center;
   margin: 0 auto 28px;
   font-size: 20px;
-  color: var(--blue-light);
+  color: var(--blue);
 }
 
 .success-title {
   font-family: var(--font-disp);
   font-size: 68px;
-  color: var(--white);
+  color: var(--text);
   letter-spacing: 0.06em;
   margin-bottom: 20px;
   line-height: 1;
@@ -623,7 +624,7 @@ textarea { min-height: 96px; }
 }
 
 /* ── VALIDATION ── */
-.req { color: var(--blue-light); margin-left: 4px; }
+.req { color: var(--blue); margin-left: 4px; }
 
 .error-msg {
   font-size: 11px;
@@ -651,7 +652,7 @@ textarea { min-height: 96px; }
   font-family: var(--font-disp);
   font-size: 18px;
   letter-spacing: 0.1em;
-  color: var(--muted-hi);
+  color: var(--text);
 }
 
 .footer-note {
@@ -1271,9 +1272,95 @@ document.querySelectorAll('input[name="q_e2"]').forEach(cb => {
   });
 });
 
-// Submit
-document.getElementById('surveyForm').addEventListener('submit', function(e) {
+// ── Supabase config ──
+const SUPABASE_URL  = 'https://vyyqarhtdgzfghsqbqfh.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ5eXFhcmh0ZGd6Zmdoc3FicWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwODYzNDEsImV4cCI6MjA5NDY2MjM0MX0.jCbAYedLjAUMYqGlJoGy_emFZ-re0ruu9J7vBGwngPY';
+
+// ── Helpers ──
+function radio(name) {
+  const el = document.querySelector('input[name="' + name + '"]:checked');
+  return el ? el.value : null;
+}
+function checkboxes(name) {
+  return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked')).map(e => e.value);
+}
+function textVal(id) {
+  const el = document.getElementById(id) || document.querySelector('[name="' + id + '"]');
+  return el ? (el.value.trim() || null) : null;
+}
+function intVal(name) {
+  const v = radio(name);
+  return v ? parseInt(v) : null;
+}
+
+function collectPayload() {
+  return {
+    // A
+    brand_category:             radio('q_a1'),
+    brand_age:                  radio('q_a2'),
+    order_size:                 radio('q_a3'),
+    manufacturing_locations:    checkboxes('q_a4'),
+    // B
+    bulk_mismatch:              radio('q_b1'),
+    mismatch_locations:         checkboxes('q_b2'),
+    bad_bulk_costs:             checkboxes('q_b3'),
+    sampling_rounds:            radio('q_b4'),
+    sampling_weeks_saved:       radio('q_b5'),
+    // C
+    communication_style:        radio('q_c1'),
+    visibility_methods:         checkboxes('q_c2'),
+    visibility_open:            document.querySelector('[name="q_c3"]') ? document.querySelector('[name="q_c3"]').value.trim() || null : null,
+    production_anxiety:         intVal('q_c4'),
+    // D
+    quality_belief:             radio('q_d1'),
+    shown_quality_data:         radio('q_d2'),
+    quality_report_value:       intVal('q_d3'),
+    defect_description:         document.querySelector('[name="q_d4"]') ? document.querySelector('[name="q_d4"]').value.trim() || null : null,
+    // E
+    left_manufacturer_reasons:  checkboxes('q_e1'),
+    top_3_priorities:           checkboxes('q_e2'),
+    paid_premium:               radio('q_e3'),
+    // F
+    sampling_value:             intVal('q_f1'),
+    visibility_impact:          radio('q_f2'),
+    fabric_compromise:          radio('q_f3'),
+    fabric_suggestion_value:    radio('q_f4'),
+    likelihood_to_work:         intVal('q_f5'),
+    most_important_thing:       radio('q_f6'),
+    trust_proof:                document.querySelector('[name="q_f7"]') ? document.querySelector('[name="q_f7"]').value.trim() || null : null,
+    // G
+    concerns:                   checkboxes('q_g1'),
+    open_feedback:              document.querySelector('[name="q_g2"]') ? document.querySelector('[name="q_g2"]').value.trim() || null : null,
+    // Contact
+    contact_name:               document.getElementById('name') ? document.getElementById('name').value.trim() || null : null,
+    contact_brand:              document.getElementById('brand') ? document.getElementById('brand').value.trim() || null : null,
+    contact_email:              document.getElementById('email') ? document.getElementById('email').value.trim() || null : null,
+    contact_instagram:          document.getElementById('insta') ? document.getElementById('insta').value.trim() || null : null,
+  };
+}
+
+async function submitToSupabase(payload) {
+  const res = await fetch(SUPABASE_URL + '/rest/v1/survey_responses', {
+    method: 'POST',
+    headers: {
+      'apikey': SUPABASE_ANON,
+      'Authorization': 'Bearer ' + SUPABASE_ANON,
+      'Content-Type': 'application/json',
+      'Prefer': 'return=minimal'
+    },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) {
+    const err = await res.text();
+    throw new Error(err);
+  }
+}
+
+// ── Submit handler ──
+document.getElementById('surveyForm').addEventListener('submit', async function(e) {
   e.preventDefault();
+
+  // Validation
   let valid = true;
   document.querySelectorAll('[data-q]').forEach(block => {
     block.classList.remove('error');
@@ -1288,9 +1375,38 @@ document.getElementById('surveyForm').addEventListener('submit', function(e) {
     if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
-  document.getElementById('formWrap').style.display = 'none';
-  document.getElementById('successScreen').classList.add('show');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Disable button, show loading state
+  const btn = document.querySelector('.submit-btn');
+  const originalHTML = btn.innerHTML;
+  btn.innerHTML = 'Submitting…';
+  btn.disabled = true;
+  btn.style.opacity = '0.7';
+
+  try {
+    const payload = collectPayload();
+    await submitToSupabase(payload);
+
+    // Success
+    document.getElementById('formWrap').style.display = 'none';
+    document.getElementById('successScreen').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  } catch (err) {
+    console.error('Submission error:', err);
+    btn.innerHTML = originalHTML;
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    // Show inline error
+    let errDiv = document.getElementById('submitError');
+    if (!errDiv) {
+      errDiv = document.createElement('p');
+      errDiv.id = 'submitError';
+      errDiv.style.cssText = 'color:#d03a2a;font-size:13px;margin-top:16px;font-style:italic;';
+      btn.parentNode.insertBefore(errDiv, btn.nextSibling);
+    }
+    errDiv.textContent = 'Something went wrong — please try again. If the problem persists, email rahil2491999@gmail.com.';
+  }
 });
 
 updateProgress();
